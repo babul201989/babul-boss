@@ -215,6 +215,38 @@
         max-height: 44px;
       }
     }
+    .home-button {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.home-button a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 150px;
+  padding: 13px 28px;
+  background: #0b3768;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  border: 2px solid #f5bd26;
+  border-radius: 30px;
+  transition: .2s ease;
+}
+
+.home-button a:hover {
+  background: #f5bd26;
+  color: #06284e;
+  transform: translateY(-3px);
+}
+
+.home-button a span {
+  font-size: 22px;
+}
   </style>
 </head>
 
@@ -292,7 +324,11 @@
       </nav>
 
     </section>
-
+    <div class="home-button">
+      <a href="https://your-homepage.com" target="_blank" rel="noopener noreferrer">
+        <span>⌂</span> Home
+      </a>
+    </div>
   </main>
 
   <footer>
