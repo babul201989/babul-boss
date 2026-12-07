@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Installation</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #102b52;
+      background: linear-gradient(135deg, #f7fbff 0%, #e5f2ff 55%, #f8fbff 100%);
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 18px clamp(22px, 6vw, 90px);
+      color: #fff;
+      background: linear-gradient(110deg, #06284e, #0b3c70 70%, #06284e);
+      border-bottom: 4px solid #f5bd26;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-mark {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 4px solid white;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 29px;
+      font-weight: 800;
+      background: linear-gradient(145deg, #f5bd26 0 48%, #08294f 49% 100%);
+    }
+
+    .topbar h1 {
+      font-size: clamp(27px, 4vw, 42px);
+      letter-spacing: .3px;
+    }
+
+    main {
+      position: relative;
+      min-height: calc(100vh - 112px);
+      display: grid;
+      place-items: center;
+      padding: 65px 20px 90px;
+      isolation: isolate;
+    }
+
+    .side-art {
+      position: fixed;
+      top: 125px;
+      bottom: 0;
+      width: min(25vw, 360px);
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center;
+      opacity: .28;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .side-art.left {
+      left: 0;
+      background-image: url('installation-bg-left.png');
+    }
+
+    .side-art.right {
+      right: 0;
+      background-image: url('installation-bg-right.png');
+    }
+
+    .panel {
+      width: min(100%, 760px);
+      padding: 42px clamp(22px, 5vw, 52px);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 25px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 18px 50px rgba(17, 62, 112, .14);
+      text-align: center;
+    }
+
+    .hero-icon {
+      margin-bottom: 12px;
+    }
+
+    .hero-icon img {
+      width: 116px;
+      height: 116px;
+      object-fit: contain;
+    }
+
+    .panel h2 {
+      font-size: clamp(27px, 4vw, 36px);
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: #52647b;
+      font-size: 17px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    /* Consistent link button layout */
+
+    .links {
+      display: grid;
+      gap: 14px;
+    }
+
+    .links a {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      width: 100%;
+      height: 82px;
+      padding: 12px 22px;
+      border-radius: 13px;
+      color: #102b52;
+      background: #e5f1ff;
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 700;
+      text-align: left;
+      border: 1px solid #d6e9ff;
+      transition: .2s ease;
+    }
+
+    .links a:hover {
+      background: #0b3768;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Fixed image area for all three PNG images */
+
+    .link-image {
+      width: 64px;
+      height: 54px;
+      flex: 0 0 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .link-image img {
+      max-width: 56px;
+      max-height: 48px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Consistent divider */
+
+    .link-divider {
+      width: 2px;
+      height: 42px;
+      flex: 0 0 2px;
+      background: #a9c9ed;
+    }
+
+    .link-text {
+      flex: 1;
+    }
+
+    footer {
+      text-align: center;
+      color: #62758b;
+      padding: 0 16px 24px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .side-art {
+        width: 32vw;
+        opacity: .13;
+      }
+
+      .panel {
+        padding-top: 32px;
+        padding-bottom: 32px;
+      }
+
+      .links a {
+        height: 72px;
+        font-size: 16px;
+        gap: 14px;
+        padding: 10px 14px;
+      }
+
+      .link-image {
+        width: 52px;
+        flex-basis: 52px;
+      }
+
+      .link-image img {
+        max-width: 48px;
+        max-height: 44px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">〰</div>
+    <h1>Installation</h1>
+  </header>
+
+  <main>
+
+    <div class="side-art left" aria-hidden="true"></div>
+    <div class="side-art right" aria-hidden="true"></div>
+
+    <section class="panel">
+
+      <div class="hero-icon" aria-hidden="true">
+        <img src="kiosk-gear-icon.png" alt="Kiosk and gear illustration">
+      </div>
+
+      <h2>Installation Partners</h2>
+
+      <p>
+        Quick access to installation tools, guides, and setup resources.
+      </p>
+
+      <nav class="links" aria-label="Installation resources">
+
+        <!-- CIS -->
+        <a href="https://customer.cis.us/login"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <span class="link-image">
+            <img src="cis.png" alt="CIS">
+          </span>
+
+          <span class="link-divider"></span>
+
+          <span class="link-text">CIS</span>
+
+        </a>
+
+        <!-- SNAP -->
+        <a href="https://example.com/installation-guide"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <span class="link-image">
+            <img src="" alt="">
+          </span>
+
+          <span class="link-divider"></span>
+
+          <span class="link-text">Suspended</span>
+
+        </a>
+
+        <!-- XYZ -->
+        <a href="https://example.com/setup-video"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <span class="link-image">
+            <img src="" alt="">
+          </span>
+
+          <span class="link-divider"></span>
+
+          <span class="link-text">Suspended</span>
+
+        </a>
+
+      </nav>
+
+    </section>
+
+  </main>
+
+  <footer>
+    Installation Resources Portal
+  </footer>
+
+</body>
+</html>
