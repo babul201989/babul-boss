@@ -1,189 +1,434 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Resources - Menu Images</title>
-  <link rel="stylesheet" type="text/css" href="">
-  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-  <style>
-	body{
-	padding: 20px;
-	Background: url(https://static.vecteezy.com/system/resources/thumbnails/006/965/779/small/empty-top-wooden-table-and-sakura-flower-with-fog-and-morning-light-background-photo.jpg);
-	background-size: cover;
-	}
-	
-	.section{
-	/*border: 1px solid black;*/
-	height: 800px;
-	position: relative;
-	}
-	.img1{
-	text-decoration: none;
-	color: black;		
-		
-	}
-	.im1{
-	background-color: #2CEAF0;
-	border-radius: 50%;
-	width: 60px;
-	height: 60px;
-	padding: 25px 10px 0 10px;
-	position: absolute;
-	transition: transform 0.2s;
-	top: 100px;
-	left: 20px;
-	}
-	
-	.im2{
-	background-color: #2CEAF0;
-	border-radius: 50%;
-	width: 80px;
-	height: 80px;
-	padding: 40px 20px 0 10px;
-	position: absolute;
-	transition: transform 0.2s;
-	top: 300px;
-	left: 320px;
-	}
-	
-	.im3{
-	background-color: #2CEAF0;
-	border-radius: 50%;
-	width: 70px;
-	height: 70px;
-	padding: 30px 15px 0 10px;
-	position: absolute;
-	transition: transform 0.2s;
-	top: 300px;
-	left: 500px;
-	}
-	
-	.im4{
-	
-	background-color: #2CEAF0;
-	border-radius: 50%;
-	width: 80px;
-	height: 80px;
-	padding: 40px 15px 0 10px;
-	position: absolute;
-	transition: transform 0.2s;
-	top: 300px;
-	left: 680px;
-	}
-	
-	.im5{
-	background-color: #2CEAF0;
-	border-radius: 50%;
-	width: 60px;
-	height: 60px;
-	padding: 26px 10px 0 10px;
-	position: absolute;
-	transition: transform 0.2s;
-	top: 100px;
-	left: 150px;
-	}
-	
-	.im6{
-	background-color: #2CEAF0;
-	border-radius: 50%;
-	width: 60px;
-	height: 60px;
-	padding: 25px 10px 0 10px;
-	position: absolute;
-	transition: transform 0.2s;
-	top: 100px;
-	left: 280px;
-	}
-	
-	.im7{
-	background-color: #2CEAF0;
-	border-radius: 50%;
-	width: 75px;
-	height: 75px;
-	padding: 25px 10px 0 10px;
-	position: absolute;
-	transition: transform 0.2s;
-	top: 100px;
-	left: 410px;
-	}
-	
-	.im8{
-	
-	background-color: #2CEAF0;
-	border-radius: 50%;
-	width: 80px;
-	height: 80px;
-	padding: 35px 0px 0 15px;
-	position: absolute;
-	transition: transform 0.2s;
-	top: 300px;
-	left: 850px;
-	}
-	
-	.im9{
-	
-	background-color: #2CEAF0;
-	border-radius: 50%;
-	width: 75px;
-	height: 75px;
-	padding: 20px 0px 0 20px;
-	position: absolute;
-	transition: transform 0.2s;
-	top: 100px;
-	left: 550px;
-	}
-	
-	.img1:hover{
-	transform: scale(1.5); 
-	box-shadow: 2px 2px 100px 4px blue;
-	
-	}
-	.home{
-	padding: 10px;
-	margin: 10px;
-	transition: transform 0.2s;
-	}
-	
-	.home a{
-	text-decoration: none;
-	}
-	
-	.home:hover{
-	transform: scale(1.5); 
-	box-shadow: 2px 2px 100px 4px blue;
-	}
-	
-	.foot{
-	
-	width: 290px;
-	margin: auto;
-	}
-	.homebox{
-	/*border: 1px solid black;*/
-	width: 155px;
-	margin: auto;
-	display: flex;
-	justify-content: space-between;
-	}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Technical Resources | Knowledge Base</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            color: #ffffff;
+
+            /* Relative background image */
+            background:
+                linear-gradient(
+                    rgba(5, 15, 30, 0.88),
+                    rgba(5, 15, 30, 0.94)
+                ),
+                url("images/resources-background.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* Header */
+
+        .header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .header .icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: #b9c6d8;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .header .tagline {
+            color: #54c7ff;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        /* Search */
+
+        .search-box {
+            max-width: 520px;
+            margin: 0 auto 35px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.10);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: #b6c3d4;
+        }
+
+        .search-box input:focus {
+            border-color: #36bafa;
+        }
+
+        /* Resource Grid */
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .resource-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+
+            padding: 25px;
+            min-height: 155px;
+
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.13);
+            border-radius: 15px;
+
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+            border-color: #35bafa;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+
+        .resource-icon {
+            min-width: 52px;
+            height: 52px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 12px;
+            background: rgba(42, 174, 255, 0.17);
+
+            font-size: 25px;
+        }
+
+        .resource-content {
+            flex: 1;
+        }
+
+        .resource-content h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+            color: #ffffff;
+        }
+
+        .resource-content p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #b9c6d8;
+            margin-bottom: 15px;
+        }
+
+        .resource-link {
+            display: inline-block;
+            color: #52c5ff;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .resource-link:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            color: #8fa1b8;
+            font-size: 12px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            color: #b9c6d8;
+            margin-top: 25px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 700px) {
+            body {
+                padding: 30px 15px;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-card {
+                padding: 20px;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-	<div class="section">	
-		<a href="https://www.freepik.com/popular-photos" target="_blank"><div title="Useful Search Terms: 'Isolated,' 'White Background'" class="im1 img1"">FreePik</div></a>
-		<a href="https://www.shutterstock.com/" target="_blank"><div title="Useful Search Terms: 'Isolated,' 'White Background'" class="im2 img1">Shutterstock</div></a>
-		<a href="https://shortpixel.com/online-image-compression" target="_blank"><div title="Useful Search Terms: 'Isolated,' 'White Background'" class="im3 img1">ShortPixel</div></a>
-		<a href="https://www.resizepixel.com/" target="_blank"><div title="Useful Search Terms: 'Isolated,' 'White Background'" class="im4 img1">ResizePixel</div></a>
-		<a href="https://avc.ai/remove-objects/" target="_blank"><div title="Useful Search Terms: 'Isolated,' 'White Background'" class="im8 img1">Remove <br> Unwanted</div></a>
-		<a href="https://www.remove.bg/upload" target="_blank"><div title="Useful Search Terms: 'Isolated,' 'White Background'" class="im5 img1">Remove</div></a>
-		<a href="https://overlay.imageonline.co/" target="_blank"><div title="Useful Search Terms: 'Isolated,' 'White Background'" class="im6 img1">Overlay</div></a>
-		<a href="https://www.watermarkremover.io/" target="_blank"><div class="im7 img1">Watermark Remover</div></a>
-		<a href="https://round-corner.imageonline.co/" target="_blank"><div class="im9 img1">Curved Corner</div></a>
-	</div>
-	<div class="homebox">
-		<button class="home"><a href="photo.html">Back</a></button>
-		<button class="home"><a href="index.html">Home</a></button>
-	</div>	
-	<div class="foot">
-		<p>Copyright &copy; 2023 Babul. All rights reserved.</p>
-	</div>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <header class="header">
+
+        <div class="icon">🖥️</div>
+
+        <div class="tagline">Knowledge • Support • Deployment</div>
+
+        <h1>Technical Resources</h1>
+
+        <p>
+            Your centralized knowledge hub for hardware documentation,
+            deployment procedures, payment terminals and troubleshooting.
+        </p>
+
+    </header>
+
+
+    <!-- Search -->
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="resourceSearch"
+            placeholder="🔍 Search technical resources..."
+            onkeyup="searchResources()"
+        >
+    </div>
+
+
+    <!-- Resource Cards -->
+
+    <div class="resource-grid" id="resourceGrid">
+
+
+        <!-- PosiFlex -->
+
+        <div class="resource-card">
+
+            <div class="resource-icon">🖥️</div>
+
+            <div class="resource-content">
+
+                <h3>PosiFlex Hardware Documentation</h3>
+
+                <p>
+                    Hardware documentation, device specifications,
+                    setup information and technical references for PosiFlex devices.
+                </p>
+
+                <a
+                    href="https://drive.google.com/drive/folders/1tkq7L3fmZOIfOuwEgrt-9w0NMKdZo8Pp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="resource-link"
+                >
+                    Open Documentation →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Verifone P400 -->
+
+        <div class="resource-card">
+
+            <div class="resource-icon">💳</div>
+
+            <div class="resource-content">
+
+                <h3>Transfer Verifone P400 Between Merchant Accounts</h3>
+
+                <p>
+                    Step-by-step reference for transferring Verifone P400
+                    payment terminals between merchant accounts.
+                </p>
+
+                <a
+                    href="https://docs.google.com/document/d/1muY2iJKkTUHVOaCsOZsgm8ELzmlLtFFTgcqx_uhFRJg/edit?tab=t.0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="resource-link"
+                >
+                    Open Documentation →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Alex Handoffs -->
+
+        <div class="resource-card">
+
+            <div class="resource-icon">📋</div>
+
+            <div class="resource-content">
+
+                <h3>Alex Handoffs</h3>
+
+                <p>
+                    Handoff records, important updates and operational
+                    information for deployment and support coordination.
+                </p>
+
+                <a
+                    href="https://docs.google.com/spreadsheets/d/1gOdI8maxvkUZm9o-SSojjbFXoBAAf3pFSClr6zcxEuY/edit?gid=0#gid=0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="resource-link"
+                >
+                    Open Spreadsheet →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Duplicate Transactions -->
+
+        <div class="resource-card">
+
+            <div class="resource-icon">⚙️</div>
+
+            <div class="resource-content">
+
+                <h3>Disable Duplicate Transactions</h3>
+
+                <p>
+                    Technical instructions and procedures for disabling
+                    duplicate transactions in the payment workflow.
+                </p>
+
+                <a
+                    href="https://docs.google.com/document/d/12MbMPNo3e4_Q1-8dibpvkr3e6LLFBsHNc5yq9BABCcg/edit?tab=t.0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="resource-link"
+                >
+                    Open Documentation →
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        No matching resources found.
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <p>Technical Resources Portal</p>
+        <p style="margin-top: 7px;">
+            Centralized documentation for faster troubleshooting and deployment.
+        </p>
+
+    </footer>
+
+</div>
+
+
+<!-- Search Function -->
+
+<script>
+
+    function searchResources() {
+
+        let input = document
+            .getElementById("resourceSearch")
+            .value.toLowerCase();
+
+        let cards = document.querySelectorAll(".resource-card");
+
+        let visibleCount = 0;
+
+        cards.forEach(function(card) {
+
+            let content = card.innerText.toLowerCase();
+
+            if (content.includes(input)) {
+
+                card.style.display = "flex";
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    }
+
+</script>
+
 </body>
 </html>
