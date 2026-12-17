@@ -8,6 +8,10 @@
     <title>Technical Resources | Knowledge Base</title>
 
     <style>
+        /* ==============================
+           GLOBAL STYLES
+        ============================== */
+
         * {
             margin: 0;
             padding: 0;
@@ -19,7 +23,6 @@
             min-height: 100vh;
             color: #ffffff;
 
-            /* Relative background image */
             background:
                 linear-gradient(
                     rgba(5, 15, 30, 0.88),
@@ -36,11 +39,15 @@
         }
 
         .container {
+            width: 100%;
             max-width: 1150px;
-            margin: auto;
+            margin: 0 auto;
         }
 
-        /* Header */
+
+        /* ==============================
+           HEADER
+        ============================== */
 
         .header {
             text-align: center;
@@ -73,7 +80,10 @@
             margin-bottom: 12px;
         }
 
-        /* Search */
+
+        /* ==============================
+           SEARCH BOX
+        ============================== */
 
         .search-box {
             max-width: 520px;
@@ -86,7 +96,7 @@
             border-radius: 10px;
             border: 1px solid rgba(255,255,255,0.2);
             background: rgba(255,255,255,0.10);
-            color: #fff;
+            color: #ffffff;
             font-size: 15px;
             outline: none;
         }
@@ -99,12 +109,16 @@
             border-color: #36bafa;
         }
 
-        /* Resource Grid */
+
+        /* ==============================
+           RESOURCE GRID
+        ============================== */
 
         .resource-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 22px;
+            width: 100%;
         }
 
         .resource-card {
@@ -146,6 +160,7 @@
 
         .resource-content {
             flex: 1;
+            min-width: 0;
         }
 
         .resource-content h3 {
@@ -175,42 +190,76 @@
             text-decoration: underline;
         }
 
-        /* Footer */
 
-.footer {
-    width: 100%;
-    display: block;
-    text-align: center;
-    margin-top: 50px;
-    padding: 25px 0 10px;
-    border-top: 1px solid rgba(255,255,255,0.12);
-    color: #8fa1b8;
-    font-size: 12px;
-}
+        /* ==============================
+           NO SEARCH RESULTS
+        ============================== */
 
-.home-button {
-    display: inline-block;
-    padding: 11px 25px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #168bd0, #36bafa);
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-}
+        .no-results {
+            display: none;
+            width: 100%;
+            text-align: center;
+            color: #b9c6d8;
+            margin-top: 25px;
+        }
 
-.copyright {
-    color: #8fa1b8;
-    font-size: 12px;
-    text-align: center;
-}
 
-        /* Responsive */
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        .footer {
+            display: block;
+            width: 100%;
+            text-align: center;
+
+            margin-top: 50px;
+            padding: 25px 0 10px;
+
+            border-top: 1px solid rgba(255,255,255,0.12);
+
+            color: #8fa1b8;
+            font-size: 12px;
+        }
+
+        .home-button {
+            display: inline-block;
+            padding: 11px 25px;
+            margin-bottom: 15px;
+
+            border-radius: 8px;
+            background: linear-gradient(135deg, #168bd0, #36bafa);
+
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+
+            transition: all 0.3s ease;
+        }
+
+        .home-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(54, 186, 250, 0.3);
+            background: linear-gradient(135deg, #36bafa, #168bd0);
+        }
+
+        .copyright {
+            color: #8fa1b8;
+            font-size: 12px;
+            text-align: center;
+        }
+
+
+        /* ==============================
+           RESPONSIVE DESIGN
+        ============================== */
 
         @media (max-width: 700px) {
+
             body {
                 padding: 30px 15px;
+                background-attachment: scroll;
             }
 
             .header h1 {
@@ -224,336 +273,371 @@
             .resource-card {
                 padding: 20px;
             }
+
         }
 
     </style>
 </head>
 
+
 <body>
 
-<div class="container">
-
-    <!-- Header -->
-
-    <header class="header">
-
-        <div class="icon">🖥️</div>
-
-        <div class="tagline">Knowledge • Support • Deployment</div>
-
-        <h1>Technical Resources</h1>
-
-        <p>
-            Your centralized knowledge hub for hardware documentation,
-            deployment procedures, payment terminals and troubleshooting.
-        </p>
-
-    </header>
+    <div class="container">
 
 
-    <!-- Search -->
+        <!-- ==============================
+             HEADER
+        ============================== -->
 
-    <div class="search-box">
-        <input
-            type="text"
-            id="resourceSearch"
-            placeholder="🔍 Search technical resources..."
-            onkeyup="searchResources()"
-        >
-    </div>
+        <header class="header">
+
+            <div class="icon">🖥️</div>
+
+            <div class="tagline">
+                Knowledge • Support • Deployment
+            </div>
+
+            <h1>Technical Resources</h1>
+
+            <p>
+                Your centralized knowledge hub for hardware documentation,
+                deployment procedures, payment terminals and troubleshooting.
+            </p>
+
+        </header>
 
 
-    <!-- Resource Cards -->
+        <!-- ==============================
+             SEARCH BOX
+        ============================== -->
 
-    <div class="resource-grid" id="resourceGrid">
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="resourceSearch"
+                placeholder="🔍 Search technical resources..."
+                oninput="searchResources()"
+            >
+
+        </div>
 
 
-        <!-- PosiFlex -->
+        <!-- ==============================
+             RESOURCE CARDS
+        ============================== -->
 
-        <div class="resource-card">
+        <div class="resource-grid" id="resourceGrid">
 
-            <div class="resource-icon">🖥️</div>
 
-            <div class="resource-content">
+            <!-- 1. PosiFlex Hardware Documentation -->
 
-                <h3>PosiFlex Hardware Documentation</h3>
+            <div class="resource-card">
 
-                <p>
-                    Hardware documentation, device specifications,
-                    setup information and technical references for PosiFlex devices.
-                </p>
+                <div class="resource-icon">🖥️</div>
 
-                <a
-                    href="https://drive.google.com/drive/folders/1tkq7L3fmZOIfOuwEgrt-9w0NMKdZo8Pp"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="resource-link"
-                >
-                    Open Drive →
-                </a>
+                <div class="resource-content">
+
+                    <h3>PosiFlex Hardware Documentation</h3>
+
+                    <p>
+                        Hardware documentation, device specifications,
+                        setup information and technical references for PosiFlex devices.
+                    </p>
+
+                    <a
+                        href="https://drive.google.com/drive/folders/1tkq7L3fmZOIfOuwEgrt-9w0NMKdZo8Pp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-link"
+                    >
+                        Open Drive →
+                    </a>
+
+                </div>
 
             </div>
 
-        </div>
 
+            <!-- 2. Transfer Verifone P400 Between Merchant Accounts -->
 
-        <!-- Verifone P400 -->
+            <div class="resource-card">
 
-        <div class="resource-card">
+                <div class="resource-icon">💳</div>
 
-            <div class="resource-icon">💳</div>
+                <div class="resource-content">
 
-            <div class="resource-content">
+                    <h3>Transfer Verifone P400 Between Merchant Accounts</h3>
 
-                <h3>Transfer Verifone P400 Between Merchant Accounts</h3>
+                    <p>
+                        Step-by-step reference for transferring Verifone P400
+                        payment terminals between merchant accounts.
+                    </p>
 
-                <p>
-                    Step-by-step reference for transferring Verifone P400
-                    payment terminals between merchant accounts.
-                </p>
+                    <a
+                        href="https://docs.google.com/document/d/1muY2iJKkTUHVOaCsOZsgm8ELzmlLtFFTgcqx_uhFRJg/edit?tab=t.0"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-link"
+                    >
+                        Open Documentation →
+                    </a>
 
-                <a
-                    href="https://docs.google.com/document/d/1muY2iJKkTUHVOaCsOZsgm8ELzmlLtFFTgcqx_uhFRJg/edit?tab=t.0"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="resource-link"
-                >
-                    Open Documentation →
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <!-- Alex Handoffs -->
-
-        <div class="resource-card">
-
-            <div class="resource-icon">📋</div>
-
-            <div class="resource-content">
-
-                <h3>Alex Handoffs</h3>
-
-                <p>
-                    Handoff records, important updates and operational
-                    information for deployment and support coordination.
-                </p>
-
-                <a
-                    href="https://docs.google.com/spreadsheets/d/1gOdI8maxvkUZm9o-SSojjbFXoBAAf3pFSClr6zcxEuY/edit?gid=0#gid=0"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="resource-link"
-                >
-                    Open Spreadsheet →
-                </a>
+                </div>
 
             </div>
 
-        </div>
 
+            <!-- 3. Alex Handoffs -->
 
-        <!-- Duplicate Transactions -->
+            <div class="resource-card">
 
-        <div class="resource-card">
+                <div class="resource-icon">📋</div>
 
-            <div class="resource-icon">⚙️</div>
+                <div class="resource-content">
 
-            <div class="resource-content">
+                    <h3>Alex Handoffs</h3>
 
-                <h3>Disable Duplicate Transactions</h3>
+                    <p>
+                        Handoff records, important updates and operational
+                        information for deployment and support coordination.
+                    </p>
 
-                <p>
-                    Technical instructions and procedures for disabling
-                    duplicate transactions in the payment workflow.
-                </p>
+                    <a
+                        href="https://docs.google.com/spreadsheets/d/1gOdI8maxvkUZm9o-SSojjbFXoBAAf3pFSClr6zcxEuY/edit?gid=0#gid=0"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-link"
+                    >
+                        Open Spreadsheet →
+                    </a>
 
-                <a
-                    href="https://docs.google.com/document/d/12MbMPNo3e4_Q1-8dibpvkr3e6LLFBsHNc5yq9BABCcg/edit?tab=t.0"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="resource-link"
-                >
-                    Open Documentation →
-                </a>
+                </div>
 
             </div>
 
+
+            <!-- 4. Disable Duplicate Transactions -->
+
+            <div class="resource-card">
+
+                <div class="resource-icon">⚙️</div>
+
+                <div class="resource-content">
+
+                    <h3>Disable Duplicate Transactions</h3>
+
+                    <p>
+                        Technical instructions and procedures for disabling
+                        duplicate transactions in the payment workflow.
+                    </p>
+
+                    <a
+                        href="https://docs.google.com/document/d/12MbMPNo3e4_Q1-8dibpvkr3e6LLFBsHNc5yq9BABCcg/edit?tab=t.0"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-link"
+                    >
+                        Open Documentation →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 5. Enterprise Client Template -->
+
+            <div class="resource-card">
+
+                <div class="resource-icon">📊</div>
+
+                <div class="resource-content">
+
+                    <h3>Enterprise Client Template - MASTER</h3>
+
+                    <p>
+                        Master spreadsheet template for enterprise client
+                        information, onboarding details and deployment coordination.
+                    </p>
+
+                    <a
+                        href="https://docs.google.com/spreadsheets/d/1fADK684xfK8-lvVsuaQOGC94kmd-nNtxlCseP2OU8LU/edit?gid=0#gid=0"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-link"
+                    >
+                        Open Spreadsheet →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 6. Samsung / Verifone Staging -->
+
+            <div class="resource-card">
+
+                <div class="resource-icon">🖥️</div>
+
+                <div class="resource-content">
+
+                    <h3>Staging - Samsung/Verifone P400</h3>
+
+                    <p>
+                        Staging documentation covering Samsung Kiosk setup,
+                        Verifone P400 onboarding, hardware configuration
+                        and deployment procedures.
+                    </p>
+
+                    <a
+                        href="https://docs.google.com/presentation/d/1hziyfLKnQrw4xZspo97JIm9-SLk0kZo_VdLSRf362TI/edit?slide=id.g1e450875900_0_0#slide=id.g1e450875900_0_0"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-link"
+                    >
+                        Open Presentation →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 7. Installation Guide -->
+
+            <div class="resource-card">
+
+                <div class="resource-icon">📘</div>
+
+                <div class="resource-content">
+
+                    <h3>Installation Guide</h3>
+
+                    <p>
+                        Step-by-step installation instructions and reference
+                        documentation for deployment activities.
+                    </p>
+
+                    <a
+                        href="https://docs.google.com/document/d/1lYyqA8kKb45bwMUxOlKdje70iPqqDnoP/edit"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-link"
+                    >
+                        Open Document →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 8. DHC Rollout -->
+
+            <div class="resource-card">
+
+                <div class="resource-icon">📊</div>
+
+                <div class="resource-content">
+
+                    <h3>DHC Rollout</h3>
+
+                    <p>
+                        Rollout tracking sheet for Dave's Hot Chicken deployment
+                        activities and project progress.
+                    </p>
+
+                    <a
+                        href="https://docs.google.com/spreadsheets/d/1v4a2DP3jRoC_xjj0KPAHn6IqHuwMecSPMY6XDt0EhJw/edit?gid=853328681#gid=853328681"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-link"
+                    >
+                        Open Spreadsheet →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+        <!-- END RESOURCE GRID -->
+
+
+        <!-- ==============================
+             NO RESULTS MESSAGE
+        ============================== -->
+
+        <div class="no-results" id="noResults">
+            No matching resources found.
         </div>
 
-        
-        <!-- Enterprise Client Template -->
-        <div class="resource-card">
 
-    <div class="resource-icon">📊</div>
+        <!-- ==============================
+             FOOTER
+        ============================== -->
 
-    <div class="resource-content">
+        <footer class="footer">
 
-        <h3>Enterprise Client Template - MASTER</h3>
-
-        <p>
-            Master spreadsheet template for enterprise client
-            information, onboarding details and deployment coordination.
-        </p>
-
-        <a
-            href="https://docs.google.com/spreadsheets/d/1fADK684xfK8-lvVsuaQOGC94kmd-nNtxlCseP2OU8LU/edit?gid=0#gid=0"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="resource-link"
-        >
-            Open Spreadsheet →
-        </a>
-
-    </div>
-
-        </div>
-        <!-- Samsung / Verifone Staging -->
-
-        <div class="resource-card">
-
-            <div class="resource-icon">🖥️</div>
-
-            <div class="resource-content">
-
-        <h3>Staging - Samsung/Verifone P400</h3>
-
-        <p>
-            Staging documentation covering Samsung Kiosk setup,
-            Verifone P400 onboarding, hardware configuration
-            and deployment procedures.
-        </p>
-
-            <a
-            href="https://docs.google.com/presentation/d/1hziyfLKnQrw4xZspo97JIm9-SLk0kZo_VdLSRf362TI/edit?slide=id.g1e450875900_0_0#slide=id.g1e450875900_0_0"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="resource-link"
-        >
-            Open Presentation →
+            <a href="index.html" class="home-button">
+                🏠 Home
             </a>
 
-            </div>
+            <p class="copyright">
+                Copyright © 2026 Babul. All rights reserved.
+            </p>
 
-        </div>
-        <!-- Installation Guide -->
+        </footer>
 
-<div class="resource-card">
-
-    <div class="resource-icon">📘</div>
-
-    <div class="resource-content">
-
-        <h3>Installation Guide</h3>
-
-        <p>
-            Step-by-step installation instructions and reference
-            documentation for deployment activities.
-        </p>
-
-        <a
-            href="https://docs.google.com/document/d/1lYyqA8kKb45bwMUxOlKdje70iPqqDnoP/edit"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="resource-link"
-        >
-            Open Document →
-        </a>
 
     </div>
-
-</div>
-
-  
-        <!-- DHC Rollout -->
-
-<div class="resource-card">
-
-    <div class="resource-icon">📊</div>
-
-    <div class="resource-content">
-
-        <h3>DHC Rollout</h3>
-
-        <p>
-            Rollout tracking sheet for Dave's Hot Chicken deployment
-            activities and project progress.
-        </p>
-
-        <a
-            href="https://docs.google.com/spreadsheets/d/1v4a2DP3jRoC_xjj0KPAHn6IqHuwMecSPMY6XDt0EhJw/edit?gid=853328681#gid=853328681"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="resource-link"
-        >
-            Open Spreadsheet →
-        </a>
-
-    </div>
-
-</div>
-
-    <div class="no-results" id="noResults">
-        No matching resources found.
-    </div>
+    <!-- END CONTAINER -->
 
 
-    <!-- Footer -->
+    <!-- ==============================
+         SEARCH FUNCTION
+    ============================== -->
 
-    <footer class="footer">
+    <script>
 
-        <a href="index.html" class="home-button">
-            🏠 Home
-        </a>
+        function searchResources() {
 
-        <p class="copyright">
-            Copyright © 2026 Babul. All rights reserved.
-        </p>
+            const input = document
+                .getElementById("resourceSearch")
+                .value
+                .toLowerCase()
+                .trim();
 
-    </footer>
+            const cards = document.querySelectorAll(".resource-card");
 
-</div>
+            let visibleCount = 0;
 
+            cards.forEach(function(card) {
 
-<!-- Search Function -->
+                const content = card.innerText.toLowerCase();
 
-<script>
+                if (content.includes(input)) {
 
-    function searchResources() {
+                    card.style.display = "flex";
+                    visibleCount++;
 
-        let input = document
-            .getElementById("resourceSearch")
-            .value.toLowerCase();
+                } else {
 
-        let cards = document.querySelectorAll(".resource-card");
+                    card.style.display = "none";
 
-        let visibleCount = 0;
+                }
 
-        cards.forEach(function(card) {
+            });
 
-            let content = card.innerText.toLowerCase();
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
 
-            if (content.includes(input)) {
+        }
 
-                card.style.display = "flex";
-                visibleCount++;
-
-            } else {
-
-                card.style.display = "none";
-
-            }
-
-        });
-
-        document.getElementById("noResults").style.display =
-            visibleCount === 0 ? "block" : "none";
-
-    }
-
-</script>
+    </script>
 
 </body>
 </html>
