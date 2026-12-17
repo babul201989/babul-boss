@@ -1,161 +1,391 @@
-body{
-	background-image: url(https://images.tech.co/wp-content/uploads/2022/04/15160427/Square-Stand-hardware-708x400.jpg);
-	background-size: cover;
-	background-attachment: fixed;
-	}
-	main{
-	/*border: 1px solid black;*/
-	/*display: flex;*/
-	}
-	
-	.child1{
-	/*border: 1px solid black;*/
-	display: flex;
-	justify-content: space-evenly;
-	/*height: 400px;*/
-	}
-	.child2{
-	/*border: 1px solid black;*/
-	display: flex;
-	justify-content: space-evenly;
-	
-	}
-	
-	.heading1{
-	text-align: center;
-	background-color: white;
-	width: 15%;
-	margin: auto;
-	}
-	
-	.heading2{
-	text-align: center;
-	background-color: white;
-	width: 15%;
-	margin: auto;
-	}
-	.sec1{
-	/*border: 1px solid black;*/
-	/*width: 50%;*/
-	/*height: 220px;*/
-	margin: auto;	
-	
-	/*display: flex;
-	justify-content: space-between*/
-	}
-	.sec12{
-	/*border: 1px solid black;*/
-	/*width: 50%;*/
-	/*height: 220px;*/
-	margin: auto;
-	display: flex;
-	justify-content: space-between;
-	}
-	
-	.sec1child1{
-	/*border: 1px solid black;*/
-	height: 180px;
-	display: flex;
-	justify-content: space-evenly;
-	}
-	
-	.sec1child2{
-	/*border: 1px solid black;*/
-	height: 180px;
-	display: flex;
-	/*justify-content: space-evenly;*/
-	}
-	.sec2{
-	/*border: 1px solid black;*/
-	width: 50%;
-	/*height: 300px;*/
-	margin: auto;
-	display: flex;
-	justify-content: space-evenly;
-	}
-	
-	.div1{
-	margin: 50px;
-	/*padding: 10px;*/
-	}
-	
-	.div1 a{
-	text-decoration: none;
-	}
-	
-	.nextg{
-	/*border: 1px solid black;*/
-	width: 50%;
-	margin: auto;
-	display: flex;
-	justify-content: space-between;
-	}
-	.div2{
-	margin: 50px;
-	}
-	
-	.div2 a{
-	text-decoration: none;
-	}
-	
-	img{
-	width: 70px;
-	height: 70px;
-	transition: transform 0.2s;
-	}
-	
-	img:hover{
-	transform: scale(1.5);
-	}
-	
-	.label{
-	/*border: 1px solid black;*/
-	width: 80px;
-	text-align: center;
-	color: blue;
-	}
-	.label1{
-	font-size: 20px;
-	}
-	.homebox{
-	/*border: 1px solid black;*/
-	width: 61px;
-	margin: auto;
-	
-	}
-	
-	.home{
-	padding: 10px;
-	transition: transform 0.2s;
-	}
+/* ==========================================================
+   BOSS — Backend / Frontend environment directory
+   Desktop layout follows the supplied reference screenshot.
+   All image assets and this CSS file can stay in one folder.
+   ========================================================== */
 
-	.home a{
-	text-decoration: none;
-	font-weight: bold;
-	}
-	.home:hover{
-	background-color: green;
-	transform: scale(1.1); 
-	box-shadow: 2px 2px 80px 4px green;
-	}
+:root {
+  --page-text: #080808;
+  --link-blue: #0000b8;
+  --heading-bg: rgba(255, 255, 255, 0.94);
+  --surface: rgba(255, 255, 255, 0.16);
+  --focus: #1769d2;
+}
 
-	.foot{
-	
-	text-align: center;
-	
-	}
-	@media screen and (min-width: 768px) {
-      .div1,
-      .div2 {
-        flex-basis: 30%;
-        max-width: 30%;
-      }
-    }
+* {
+  box-sizing: border-box;
+}
 
-    @media screen and (min-width: 992px) {
-      .div1,
-      .div2 {
-        flex-basis: 20%;
-        max-width: 20%;
-      }
-    }
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--page-text);
+  font-family: Arial, sans-serif;
+  background-color: #f2f3f5;
+  background-image: url("backend-background.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.page {
+  width: min(100%, 1500px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 12px clamp(18px, 4vw, 64px) 18px;
+}
+
+/* Section headings */
+.section-heading {
+  width: min(300px, 42%);
+  min-width: 220px;
+  margin: 0 auto 18px;
+  padding: 2px 12px;
+  background: var(--heading-bg);
+  color: #080808;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Backend: GRUBBRR tools on the left, partner portals on the right */
+.backend-layout {
+  display: grid;
+  grid-template-columns: minmax(330px, 1fr) minmax(280px, 0.8fr);
+  align-items: start;
+  gap: clamp(48px, 12vw, 190px);
+  width: min(100%, 1050px);
+  margin: 0 auto;
+}
+
+.environment-group {
+  min-width: 0;
+}
+
+.icon-grid {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  gap: 16px 18px;
+}
+
+.three-columns {
+  grid-template-columns: repeat(3, minmax(72px, 1fr));
+}
+
+.two-columns {
+  grid-template-columns: repeat(2, minmax(72px, 1fr));
+}
+
+.partner-lower {
+  margin-top: 12px;
+}
+
+/* Individual shortcut */
+.app-link {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 2px 4px 6px;
+  color: var(--link-blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.12;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.app-link img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  transition: transform 180ms ease;
+}
+
+.app-link:hover {
+  z-index: 2;
+  transform: translateY(-2px);
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.18));
+}
+
+.app-link:hover img {
+  transform: scale(1.16);
+}
+
+.app-link:focus-visible,
+.home-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+
+/* NextGen: one horizontal row on desktop */
+.nextgen-section {
+  margin-top: 22px;
+}
+
+.nextgen-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(72px, 1fr));
+  align-items: start;
+  justify-items: center;
+  gap: 14px 12px;
+  width: min(100%, 1050px);
+  margin: 0 auto;
+}
+
+.nextgen-grid .app-link img {
+  width: 40px;
+  height: 40px;
+}
+
+/* Frontend: 3 items per row, final Regression item below */
+.frontend-section {
+  margin-top: 22px;
+}
+
+.frontend-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(90px, 1fr));
+  align-items: start;
+  justify-items: center;
+  gap: 18px clamp(22px, 7vw, 100px);
+  width: min(100%, 780px);
+  margin: 0 auto;
+}
+
+.frontend-grid .app-link {
+  min-height: 86px;
+}
+
+.frontend-grid .app-link img {
+  width: 46px;
+  height: 46px;
+}
+
+.regression-link {
+  grid-column: 2;
+}
+
+/* Home button and footer */
+.page-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.home-button {
+  display: inline-block;
+  padding: 7px 16px;
+  border: 1px solid #777;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.home-button:hover {
+  transform: scale(1.07);
+  background: #a8e7b4;
+  box-shadow: 0 3px 14px rgba(0, 100, 0, 0.28);
+}
+
+.site-footer {
+  margin-top: 10px;
+  color: #242424;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* =============================
+   Tablet landscape / small laptop
+   ============================= */
+@media (max-width: 1100px) {
+  .backend-layout {
+    gap: 55px;
+    width: min(100%, 900px);
+  }
+
+  .nextgen-grid {
+    width: 100%;
+  }
+
+  .frontend-grid {
+    gap: 16px 45px;
+  }
+}
+
+/* =============================
+   Tablet portrait
+   ============================= */
+@media (max-width: 800px) {
+  body {
+    background-attachment: scroll;
+    background-position: 58% center;
+  }
+
+  .page {
+    padding: 18px 20px 24px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .section-heading {
+    width: min(320px, 70%);
+    margin-bottom: 18px;
+  }
+
+  .backend-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    width: 100%;
+  }
+
+  .icon-grid {
+    gap: 14px 8px;
+  }
+
+  .nextgen-grid {
+    grid-template-columns: repeat(4, minmax(70px, 1fr));
+    width: min(100%, 600px);
+    row-gap: 18px;
+  }
+
+  .frontend-grid {
+    width: min(100%, 620px);
+    gap: 18px 35px;
+  }
+}
+
+/* =============================
+   Mobile
+   ============================= */
+@media (max-width: 560px) {
+  body {
+    background-position: 62% center;
+  }
+
+  .page {
+    padding: 14px 12px 22px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .section-heading {
+    width: 82%;
+    min-width: 0;
+    margin-bottom: 14px;
+    font-size: 20px;
+  }
+
+  .backend-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    width: min(100%, 360px);
+  }
+
+  .grubbrr-group {
+    order: 1;
+  }
+
+  .partner-group {
+    order: 2;
+  }
+
+  .icon-grid {
+    gap: 14px 12px;
+  }
+
+  .app-link {
+    font-size: 12px;
+  }
+
+  .app-link img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nextgen-section,
+  .frontend-section {
+    margin-top: 24px;
+  }
+
+  .nextgen-grid {
+    grid-template-columns: repeat(3, minmax(72px, 1fr));
+    width: 100%;
+    gap: 14px 6px;
+  }
+
+  .nextgen-grid .app-link img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .frontend-grid {
+    grid-template-columns: repeat(3, minmax(76px, 1fr));
+    width: 100%;
+    gap: 14px 4px;
+  }
+
+  .frontend-grid .app-link {
+    min-height: 82px;
+  }
+
+  .frontend-grid .app-link img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .site-footer {
+    font-size: 10px;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  .page {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .three-columns {
+    grid-template-columns: repeat(3, minmax(62px, 1fr));
+  }
+
+  .two-columns {
+    grid-template-columns: repeat(2, minmax(62px, 1fr));
+  }
+
+  .app-link {
+    font-size: 11px;
+  }
+}
+
+/* Accessibility: reduce motion when requested by device settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
