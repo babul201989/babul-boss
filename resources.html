@@ -177,21 +177,39 @@
 
         /* Footer */
 
-        .footer {
-            text-align: center;
-            margin-top: 50px;
-            padding-top: 22px;
-            border-top: 1px solid rgba(255,255,255,0.12);
-            color: #8fa1b8;
-            font-size: 12px;
-        }
+.footer {
+    width: 100%;
+    text-align: center;
+    margin-top: 50px;
+    padding: 25px 0 10px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    color: #8fa1b8;
+    font-size: 12px;
+}
 
-        .no-results {
-            display: none;
-            text-align: center;
-            color: #b9c6d8;
-            margin-top: 25px;
-        }
+.home-button {
+    display: inline-block;
+    padding: 11px 25px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #168bd0, #36bafa);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.home-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(54, 186, 250, 0.3);
+}
+
+.copyright {
+    color: #8fa1b8;
+    font-size: 12px;
+    text-align: center;
+}
 
         /* Responsive */
 
@@ -492,7 +510,7 @@
     <footer class="footer">
 
         <a href="index.html" class="home-button">
-        🏠 Home
+            🏠 Home
         </a>
 
         <p class="copyright">
